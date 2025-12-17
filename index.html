@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> برج نمو للزراعة المائية المنزلية الذكية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #0a6e4f;
+            --light-green: #4caf7b;
+            --aqua-blue: #2a9d8f;
+            --soft-green: #e8f5e9;
+            --dark-green: #05472a;
+            --accent-green: #8bc34a;
+            --text-dark: #1e3a2e;
+            --text-light: #4a6b5c;
+            --white: #ffffff;
+            --gray-light: #f9f9f9;
+            --shadow: 0 10px 30px rgba(10, 110, 79, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary-green) 0%, var(--aqua-blue) 100%);
+            --gradient-light: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'El Messiri', serif;
+            font-weight: 700;
+            color: var(--dark-green);
+            line-height: 1.3;
+        }
+
+        /* خلفية نباتية خفيفة */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 195, 74, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(42, 157, 143, 0.03) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        /* الشريط العلوي */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark-green);
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: -5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        nav a.active {
+            color: var(--primary-green);
+            background-color: var(--soft-green);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-green);
+        }
+
+        .hero-highlight {
+            color: var(--primary-green);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: rgba(139, 195, 74, 0.2);
+            z-index: -1;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* الزر */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(10, 110, 79, 0.2);
+            margin-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(10, 110, 79, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-outline:hover {
+            background: rgba(10, 110, 79, 0.05);
+        }
+
+        /* نموذج ثلاثي الأبعاد للبرج */
+        .tower-model {
+            flex: 1;
+            position: relative;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tower-3d {
+            position: relative;
+            width: 300px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: rotateTower 30s infinite linear;
+        }
+
+        .tower-level {
+            position: absolute;
+            width: 200px;
+            height: 80px;
+            background: linear-gradient(to bottom, #e8f5e9, #c8e6c9);
+            border-radius: 10px;
+            border: 2px solid var(--accent-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .level-1 { bottom: 0; transform: translateY(0) rotateX(0); }
+        .level-2 { bottom: 100px; transform: translateY(0) rotateX(0); }
+        .level-3 { bottom: 200px; transform: translateY(0) rotateX(0); }
+        .level-4 { bottom: 300px; transform: translateY(0) rotateX(0); }
+        .level-5 { bottom: 400px; transform: translateY(0) rotateX(0); }
+
+        .plant {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--primary-green);
+            animation: growPlant 5s infinite alternate;
+        }
+
+        .water-tank {
+            position: absolute;
+            bottom: -50px;
+            width: 250px;
+            height: 50px;
+            background: linear-gradient(to bottom, #2a9d8f, #1d7a6e);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .water-tank i {
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+
+        @keyframes rotateTower {
+            0% { transform: rotateY(0); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        @keyframes growPlant {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        /* مزايا الزراعة المائية */
+        .features {
+            padding: 6rem 5%;
+            background-color: var(--soft-green);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(10, 110, 79, 0.15);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .feature-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+
+        /* المنتجات */
+        .products {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(10, 110, 79, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 8rem;
+            color: var(--primary-green);
+        }
+
+        .product-content {
+            padding: 2rem;
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 25px;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* كيف يعمل */
+        .how-it-works {
+            padding: 6rem 5%;
+            background-color: var(--gray-light);
+            position: relative;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+
+        .step::after {
+            content: '→';
+            position: absolute;
+            top: 30px;
+            left: -30px;
+            color: var(--primary-green);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .step:first-child::after {
+            display: none;
+        }
+
+        /* التطبيق */
+        .app-section {
+            padding: 6rem 5%;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .app-title {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-description {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-right: auto;
+            margin-left: auto;
+            opacity: 0.9;
+        }
+
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            background-color: white;
+            color: var(--primary-green);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .app-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* التذييل */
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-right: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--light-green);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* التجاوب مع الأجهزة المختلفة */
+        @media (max-width: 1200px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 5rem;
+            }
+            
+            .hero-content {
+                margin-bottom: 4rem;
+            }
+            
+            .tower-model {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .step::after {
+                display: none;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .features-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية نباتية -->
+    <div class="bg-pattern"></div>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <div>
+                <div class="logo-text">أكوا برج</div>
+                <div class="logo-subtitle">الزراعة المائية الذكية</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#products">المنتجات</a></li>
+                <li><a href="#how-it-works">كيف يعمل</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                أنشئ <span class="hero-highlight">مزرعتك المنزلية</span> بدون تربة
+            </h1>
+            <p class="hero-description">
+                أبراج زراعة مائية ذكية تمكنك من زراعة الخضروات الطازجة في منزلك باستخدام 90% ماء أقل من الزراعة التقليدية. مثالية للشقق والمنازل والمدارس والمقاهي.
+            </p>
+            <div>
+                <a href="#products" class="btn">
+                    <i class="fas fa-shopping-cart"></i> استعرض المنتجات
+                </a>
+                <a href="#features" class="btn btn-outline">
+                    <i class="fas fa-play-circle"></i> شاهد الفيديو
+                </a>
+            </div>
+            
+            <!-- إحصائيات -->
+            <div style="display: flex; margin-top: 3rem; gap: 2rem; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary-green);">90%</div>
+                    <div style="color: var(--text-light);">توفير في الماء</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary-green);">8x</div>
+                    <div style="color: var(--text-light);">نمو أسرع</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary-green);">24/7</div>
+                    <div style="color: var(--text-light);">زراعة على مدار السنة</div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <h2 class="section-title">لماذا الزراعة المائية المنزلية؟</h2>
+        <p class="section-subtitle">أبراج أكوا برج تجعل الزراعة المنزلية بسيطة، نظيفة، وفعالة أكثر من أي وقت مضى</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-tint-slash"></i>
+                </div>
+                <h3 class="feature-title">توفير المياه</h3>
+                <p>تستخدم 90% ماء أقل من الزراعة التقليدية لأن المياه تعاد تدويرها باستمرار داخل النظام المغلق.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3 class="feature-title">للمساحات الصغيرة</h3>
+                <p>مثالية للشقق والمنازل ذات المساحات المحدودة. تصميم عمودي ذكي يستغل المساحة الرأسية.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3 class="feature-title">بدون تربة</h3>
+                <p>لا تربة، لا فوضى، لا آفات. نظام نظيف تماماً يعتمد على المياه المغذية فقط.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">نمو أسرع</h3>
+                <p>تنمو النباتات أسرع بنسبة تصل إلى 8 مرات بسبب الوصول المباشر للمغذيات والأكسجين.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3 class="feature-title">على مدار السنة</h3>
+                <p>ازرع في أي وقت من السنة، بغض النظر عن الظروف الجوية خارج منزلك.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3 class="feature-title">سهل للمبتدئين</h3>
+                <p>لا تحتاج إلى خبرة سابقة في الزراعة. النظام يعمل تلقائياً تقريباً.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section class="products" id="products">
+        <h2 class="section-title">اختر البرج المناسب لك</h2>
+        <p class="section-subtitle">نقدم ثلاثة نماذج تلبي احتياجات الأفراد والعائلات والمؤسسات</p>
+        
+        <div class="products-grid">
+            <!-- المنتج 1 -->
+            <div class="product-card">
+                <div class="product-badge">الأكثر مبيعاً</div>
+                <div class="product-image">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">برج منزلي</h3>
+                    <div class="product-price">1,299 ر.س</div>
+                    <ul class="product-features">
+                        <li>يناسب الشقق الصغيرة</li>
+                        <li>سعة 20 نبات</li>
+                        <li>خزان مياه 10 لتر</li>
+                        <li>مضخة هادئة</li>
+                        <li>إضاءة LED مدمجة</li>
+                        <li>سهل التركيب</li>
+                    </ul>
+                    <a href="#" class="btn" style="width: 100%; text-align: center; justify-content: center;">
+                        <i class="fas fa-cart-plus"></i> أضف إلى السلة
+                    </a>
+                </div>
+            </div>
+            
+            <!-- المنتج 2 -->
+            <div class="product-card">
+                <div class="product-badge">الأفضل للعائلات</div>
+                <div class="product-image">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">برج عائلي</h3>
+                    <div class="product-price">2,499 ر.س</div>
+                    <ul class="product-features">
+                        <li>يناسب العائلات الكبيرة</li>
+                        <li>سعة 40 نبات</li>
+                        <li>خزان مياه 20 لتر</li>
+                        <li>مضخة قوية</li>
+                        <li>نظام تحكم ذكي</li>
+                        <li>تطبيق للهاتف</li>
+                    </ul>
+                    <a href="#" class="btn" style="width: 100%; text-align: center; justify-content: center;">
+                        <i class="fas fa-cart-plus"></i> أضف إلى السلة
+                    </a>
+                </div>
+            </div>
+            
+            <!-- المنتج 3 -->
+            <div class="product-card">
+                <div class="product-badge">للمؤسسات</div>
+                <div class="product-image">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">برج مؤسسي</h3>
+                    <div class="product-price">4,999 ر.س</div>
+                    <ul class="product-features">
+                        <li>للمقاهي والمدارس</li>
+                        <li>سعة 80 نبات</li>
+                        <li>خزان مياه 40 لتر</li>
+                        <li>نظام متكامل</li>
+                        <li>إحصائيات مفصلة</li>
+                        <li>دعم فني مميز</li>
+                    </ul>
+                    <a href="#" class="btn" style="width: 100%; text-align: center; justify-content: center;">
+                        <i class="fas fa-cart-plus"></i> أضف إلى السلة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيف يعمل -->
+    <section class="how-it-works" id="how-it-works">
+        <h2 class="section-title">كيف يعمل برج الزراعة المائية؟</h2>
+        <p class="section-subtitle">4 خطوات بسيطة تفصلك عن حصادك المنزلي الأول</p>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 class="step-title">التركيب</h3>
+                <p>ضع البرج في المكان المنزل، املأ خزان المياه، وأضف المغذيات المائية</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 class="step-title">الزراعة</h3>
+                <p>ضع الشتلات أو البذور في الفتحات المخصصة. اختر من عشرات الأنواع من الخضروات</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 class="step-title">الري التلقائي</h3>
+                <p>يعمل النظام تلقائياً على ري النباتات وتدوير المياه المغذية 24/7</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3 class="step-title">الحصاد</h3>
+                <p>احصد خضرواتك الطازجة بعد 3-6 أسابيع حسب النوع المزروع</p>
+            </div>
+        </div>
+        
+        <!-- مقارنة -->
+        <div style="background: white; border-radius: 20px; padding: 3rem; margin-top: 5rem; box-shadow: var(--shadow);">
+            <h3 style="text-align: center; margin-bottom: 2rem; font-size: 2rem;">مقارنة بين الزراعة التقليدية والمائية</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+                <div style="flex: 1; min-width: 300px; text-align: center; padding: 2rem; border-radius: 15px; background: var(--soft-green);">
+                    <h4 style="color: var(--primary-green); margin-bottom: 1.5rem;">الزراعة التقليدية</h4>
+                    <ul style="list-style: none; text-align: right;">
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-times" style="color: #f44336; margin-left: 10px;"></i> تحتاج تربة ومساحة كبيرة</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-times" style="color: #f44336; margin-left: 10px;"></i> تستهلك كميات كبيرة من الماء</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-times" style="color: #f44336; margin-left: 10px;"></i> معرضة للآفات والأمراض</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-times" style="color: #f44336; margin-left: 10px;"></i> موسمية (تتأثر بالطقس)</li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; text-align: center; padding: 2rem; border-radius: 15px; background: var(--gradient); color: white;">
+                    <h4 style="color: white; margin-bottom: 1.5rem;">الزراعة المائية بأكوا برج</h4>
+                    <ul style="list-style: none; text-align: right;">
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: #4caf7b; margin-left: 10px;"></i> بدون تربة وتوفر 90% مساحة</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: #4caf7b; margin-left: 10px;"></i> توفير 90% من استهلاك المياه</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: #4caf7b; margin-left: 10px;"></i> نظيفة وخالية من الآفات</li>
+                        <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: #4caf7b; margin-left: 10px;"></i> على مدار السنة في أي مكان</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التطبيق -->
+    <section class="app-section">
+        <h2 class="app-title">تطبيق أكوا برج الذكي</h2>
+        <p class="app-description">
+            حمّل تطبيقنا المجاني لتتبع نمو نباتاتك، تلقي نصائح زراعية، والتحكم ببرجك الذكي من أي مكان
+        </p>
+        <div class="app-buttons">
+            <a href="#" class="app-btn">
+                <i class="fab fa-apple" style="font-size: 1.5rem;"></i>
+                <div>
+                    <div style="font-size: 0.8rem;">حمّله من</div>
+                    <div style="font-size: 1.2rem;">App Store</div>
+                </div>
+            </a>
+            <a href="#" class="app-btn">
+                <i class="fab fa-google-play" style="font-size: 1.5rem;"></i>
+                <div>
+                    <div style="font-size: 0.8rem;">حمّله من</div>
+                    <div style="font-size: 1.2rem;">Google Play</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer id="contact">
+       
